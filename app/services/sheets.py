@@ -2,12 +2,14 @@ from typing import Optional, Dict, Any, List
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from app.config import settings
+from app.services.admin import admin_service
 import os
 
 SCOPES = ['https://www.googleapis.com/auth/spreadsheets']
 
 class SheetsService:
     def __init__(self):
+        # ... (init code same) ...
         self.creds = None
         if os.path.exists(settings.GOOGLE_SERVICE_ACCOUNT_FILE):
             self.creds = service_account.Credentials.from_service_account_file(
@@ -27,13 +29,14 @@ class SheetsService:
             return
 
         sheet_id = settings.GOOGLE_SHEETS_ID
+        config = admin_service.get_config()
         
         # 1. Define Headers
         headers = ["student_id", "name", "bio", "template", "category", "activity", "media", "media_type", "gender"]
         
-        # 2. Define Dropdown Options
-        categories = ["Electronics & Robotics", "Game Development", "Art", "Coding", "Science"]
-        media_types = ["image", "video"]
+        # 2. Define Dropdown Options from Config
+        categories = config.get("categories", [])
+        media_types = config.get("media_types", ["image", "video"])
         templates = ["dd", "bb"]
         genders = ["male", "female"]
         

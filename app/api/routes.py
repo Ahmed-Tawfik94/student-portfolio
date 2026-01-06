@@ -9,9 +9,30 @@ from app.services.sheets import sheets_service
 from app.services.builder import builder_service
 from app.services.drive import drive_service
 from app.services.hosting import hosting_service
+from app.services.admin import admin_service
 
 router = APIRouter()
 
+# --- Admin Routes ---
+@router.get("/admin", response_class=HTMLResponse)
+async def admin_dashboard():
+    return FileResponse("app/templates/admin.html")
+
+@router.get("/api/config")
+async def get_config():
+    return admin_service.get_config()
+
+@router.post("/api/config")
+async def save_config(request: Request):
+    data = await request.json()
+    admin_service.save_config(data)
+    return {"status": "ok"}
+
+@router.get("/api/audit")
+async def get_audit():
+    return admin_service.get_audit_log()
+
+# --- Form Generation Route ---
 @router.post("/generate-from-form")
 async def generate_from_form(request: Request):
     form = await request.form()
@@ -28,23 +49,13 @@ async def generate_from_form(request: Request):
         student_info = data.get("student", {})
         projects = data.get("projects", [])
         
-        # 1. Setup Drive Folder (Ensure exists)
-        # We need the Assets folder ID. setup_drive creates it if missing.
-        # We'll rely on setup_drive to return info, or just find it.
-        # For speed, let's just find "Assets" inside "Student Portfolios"
-        
-        # Quick hack: call setup_drive to ensure it exists
+        # 1. Setup Drive
         drive_setup = await drive_service.setup_drive()
-        # Ideally setup_drive should return the assets folder ID.
-        # Let's assume we upload to the root 'Student Portfolios' for now or update setup_drive later.
-        # We will upload to the root returned by setup_drive['id'] which is 'Student Portfolios'
         target_folder_id = drive_setup.get('id')
 
         # 2. Process Files
         for project in projects:
-            # Add Icon
-            # We need the icon helper from sheets.py. It's internal there.
-            # Let's duplicate basic logic or just default.
+            # Add Icon defaults
             cat = project.get("category", "").lower()
             if "electr" in cat: project["icon"] = "cpu"
             elif "robot" in cat: project["icon"] = "bot"
@@ -60,7 +71,6 @@ async def generate_from_form(request: Request):
                 upload_file = form.get(file_key)
                 
                 if upload_file and isinstance(upload_file, UploadFile):
-                    # Upload to Drive
                     content = await upload_file.read()
                     filename = f"{student_info.get('name')}_{upload_file.filename}"
                     
@@ -76,7 +86,6 @@ async def generate_from_form(request: Request):
                         item["asset"] = f"{settings.API_BASE_URL}/assets/{drive_id}"
                         item["type"] = item.get("type", "image")
                         
-                        # Thumbnail for video
                         if item["type"] == "video":
                             meta = await drive_service.get_file_metadata(drive_id)
                             thumb = meta.get("thumbnailLink")
@@ -91,7 +100,7 @@ async def generate_from_form(request: Request):
         seed = student_info.get("name", "Student")
         student_info["avatar_url"] = f"https://api.dicebear.com/9.x/avataaars/svg?seed={seed}"
         
-        # 4. Construct Final Data
+        # 4. Final Data
         portfolio_data = {
             "student": student_info,
             "projects": projects,
@@ -100,13 +109,15 @@ async def generate_from_form(request: Request):
         
         # 5. Build
         build_hash = uuid.uuid4().hex[:6]
-        # We assume student ID is Name for this flow, or random
-        safe_id = "".join(x for x in student_info.get("name") if x.isalnum())
+        safe_id = "".join(x for x in student_info.get("name", "student") if x.isalnum())
         build_id = f"{safe_id}_{build_hash}"
         
         await builder_service.build_portfolio(build_id, portfolio_data)
         
         public_url = f"{settings.API_BASE_URL}/p/{build_id}"
+        
+        # Log
+        admin_service.log_generation(student_info.get("name"), build_id, public_url, "form")
         
         return {"status": "success", "url": public_url}
 
@@ -115,6 +126,7 @@ async def generate_from_form(request: Request):
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Internal Error: {str(e)}")
 
+# --- Helper Routes ---
 @router.get("/assets/{file_id}")
 async def proxy_drive_asset(file_id: str):
     content, mime_type = await drive_service.get_file_content(file_id)
@@ -150,7 +162,7 @@ async def get_form():
 async def landing_page():
     template = builder_service.env.get_template("landing.html")
     html_content = template.render(
-        bot_username="YourBotName", # Replace with env var if needed
+        bot_username="YourBotName", 
         api_url=settings.API_BASE_URL
     )
     return html_content
@@ -160,8 +172,6 @@ class GenerateResponse(BaseModel):
     student_name: str
     url: str
     message: str
-
-import uuid
 
 @router.post("/generate/{student_id}", response_model=GenerateResponse)
 async def generate_portfolio(student_id: str):
@@ -179,9 +189,8 @@ async def generate_portfolio(student_id: str):
         print("Student not found.")
         raise HTTPException(status_code=404, detail="Student not found")
     
-    # 2. Process Assets (Link to Proxy & Thumbnails)
-    print("2. Linking Assets (No Download)...")
-    
+    # 2. Link Assets
+    print("2. Linking Assets...")
     projects = student_data.get("projects", [])
     for project in projects:
         if not isinstance(project, dict): continue
@@ -191,35 +200,29 @@ async def generate_portfolio(student_id: str):
         for item in items:
             drive_id = item.get("drive_id")
             if drive_id:
-                # Point to our proxy endpoint
                 item["asset"] = f"{settings.API_BASE_URL}/assets/{drive_id}"
-                
-                # If video, fetch thumbnail
                 if item.get("type") == "video":
-                    print(f"Fetching thumbnail for video {drive_id}...")
                     meta = await drive_service.get_file_metadata(drive_id)
                     thumb = meta.get("thumbnailLink")
-                    # Drive thumbnails are often tiny, we can try to hack it for higher res by replacing s220 with s1024
                     if thumb:
                         item["thumbnail"] = thumb.replace("=s220", "=s1024")
                     else:
-                        item["thumbnail"] = "" # Template should handle empty
+                        item["thumbnail"] = ""
 
+    # 3. Avatar
+    student_info = student_data.get("student", {})
+    name = student_info.get("name", "Student")
+    seed = name
     avatar_url = f"https://api.dicebear.com/9.x/avataaars/svg?seed={seed}"
     student_data["student"]["avatar_url"] = avatar_url
     print(f"DEBUG: Generated Avatar URL: {avatar_url}")
     
-    # 3. Build portfolio
+    # 4. Build
     print("3. Building portfolio...")
     build_hash = uuid.uuid4().hex[:6]
     build_id = f"{student_id}_{build_hash}"
     
-    # We hijack the builder to write to a specific build_id folder
-    # We need to update builder_service to accept build_id or we pass it as 'student_id' to it.
-    # Passing build_id as the 'student_id' argument to build_portfolio works if builder uses it for directory naming.
-    
     try:
-        # Note: builder_service.build_portfolio uses the first arg for directory creation.
         await builder_service.build_portfolio(build_id, student_data)
     except Exception as e:
         print(f"Builder Error: {e}")
@@ -227,18 +230,16 @@ async def generate_portfolio(student_id: str):
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Builder Error: {str(e)}")
     
-    # 4. Publish (Get Public URL)
+    # 5. Publish
     print("4. Publishing...")
-    # Clean URL without .html
     public_url = f"{settings.API_BASE_URL}/p/{build_id}"
 
-    # Extract name safely
-    student_name = student_data.get("student", {}).get("name", "Student")
+    admin_service.log_generation(name, build_id, public_url, "telegram/api")
 
     print("Done.")
     return {
         "student_id": student_id,
-        "student_name": student_name,
+        "student_name": name,
         "url": public_url,
         "message": "Portfolio generated successfully"
     }

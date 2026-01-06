@@ -1,0 +1,17 @@
+{
+    "categories": [
+        "Electronics & Robotics",
+        "Game Development",
+        "Art",
+        "Coding",
+        "Science"
+    ],
+    "media_types": [
+        "image",
+        "video"
+    ],
+    "templates": [
+        {"id": "dd", "name": "Default Design"},
+        {"id": "bb", "name": "Visual Gallery"}
+    ]
+}
