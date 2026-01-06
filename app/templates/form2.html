@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: { brand: "#6366F1" },
+                    animation: { 
+                        floaty: "floaty 6s ease-in-out infinite",
+                        blob: "blob 7s infinite"
+                    },
+                    keyframes: {
+                        floaty: { "0%, 100%": { transform: "translateY(0px)" }, "50%": { transform: "translateY(-10px)" } },
+                        blob: {
+                            "0%": { transform: "translate(0px, 0px) scale(1)" },
+                            "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+                            "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+                            "100%": { transform: "translate(0px, 0px) scale(1)" }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+        }
+        
+        /* Template Selector State */
+        input[name="template"]:checked + div {
+            border-color: #6366F1;
+            background-color: rgba(255, 255, 255, 0.9);
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.15);
+        }
+        input[name="template"]:checked + div .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen selection:bg-indigo-200 overflow-x-hidden">
+
+    <!-- Decoration -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-0 w-[600px] h-[600px] bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-yellow-100 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-20 w-[600px] h-[600px] bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <div class="max-w-3xl mx-auto px-4 py-8 md:py-16">
+        
+        <header class="text-center space-y-4 mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900">
+                Create Portfolio
+            </h1>
+            <p class="text-lg text-slate-600">Enter details below to generate a student page.</p>
+        </header>
+
+        <form id="portfolio-form" class="space-y-12">
+
+            <!-- STEP 1 -->
+            <section class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-indigo-600 text-white grid place-items-center font-bold text-sm">1</div>
+                    <h2 class="text-xl font-bold text-slate-800">Student Info</h2>
+                </div>
+                
+                <div class="glass-card p-6 md:p-8 rounded-3xl space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">Full Name</label>
+                            <input type="text" name="name" class="w-full px-5 py-3 bg-white/80 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition shadow-sm hover:shadow-md" placeholder="e.g. Kaifeng" required>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">Gender</label>
+                            <div class="relative">
+                                <select name="gender" class="w-full px-5 py-3 bg-white/80 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition shadow-sm hover:shadow-md appearance-none">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">Bio</label>
+                        <textarea name="bio" class="w-full px-5 py-3 bg-white/80 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition shadow-sm hover:shadow-md resize-none" rows="3" placeholder="Summary..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 2 -->
+            <section class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-indigo-600 text-white grid place-items-center font-bold text-sm">2</div>
+                    <h2 class="text-xl font-bold text-slate-800">Choose Style</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label class="cursor-pointer group relative">
+                        <input type="radio" name="template" value="dd" class="sr-only" checked>
+                        <div class="h-full p-6 bg-white/40 rounded-3xl border-2 border-transparent transition-all hover:bg-white/60">
+                            <div class="absolute top-4 right-4 check-icon opacity-0 scale-50 transition-all duration-300">
+                                <div class="w-6 h-6 bg-indigo-600 rounded-full flex items-center justify-center">
+                                    <i data-lucide="check" class="w-3 h-3 text-white"></i>
+                                </div>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-indigo-100 flex items-center justify-center text-indigo-600 mb-3">
+                                <i data-lucide="layout" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-800">Default</h4>
+                            <p class="text-xs text-slate-500 mt-1">Clean, detailed layout.</p>
+                        </div>
+                    </label>
+                    
+                    <label class="cursor-pointer group relative">
+                        <input type="radio" name="template" value="bb" class="sr-only">
+                        <div class="h-full p-6 bg-white/40 rounded-3xl border-2 border-transparent transition-all hover:bg-white/60">
+                            <div class="absolute top-4 right-4 check-icon opacity-0 scale-50 transition-all duration-300">
+                                <div class="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <i data-lucide="check" class="w-3 h-3 text-white"></i>
+                                </div>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center text-purple-600 mb-3">
+                                <i data-lucide="gallery-vertical" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-800">Visual</h4>
+                            <p class="text-xs text-slate-500 mt-1">Image-heavy gallery.</p>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- STEP 3 -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-indigo-600 text-white grid place-items-center font-bold text-sm">3</div>
+                        <h2 class="text-xl font-bold text-slate-800">Projects</h2>
+                    </div>
+                </div>
+
+                <div id="categories-container" class="space-y-6">
+                    <!-- Categories injected here -->
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl border border-dashed border-slate-300 text-center space-y-4">
+                    <div class="mx-auto w-12 h-12 bg-indigo-50 rounded-full flex items-center justify-center text-indigo-500">
+                        <i data-lucide="folder-plus" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-700">Add New Category</h3>
+                        <p class="text-sm text-slate-500">Select a topic to add projects.</p>
+                    </div>
+                    <div class="relative max-w-xs mx-auto">
+                        <select id="category-selector" onchange="addCategoryFromSelect(this)" class="w-full px-5 py-3 bg-white border border-slate-200 rounded-2xl focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-semibold text-slate-600 cursor-pointer appearance-none shadow-sm">
+                            <option value="" disabled selected>+ Choose Category...</option>
+                            <option value="Electronics & Robotics">Electronics & Robotics</option>
+                            <option value="Game Development">Game Development</option>
+                            <option value="Art">Art</option>
+                            <option value="Coding">Coding</option>
+                            <option value="Science">Science</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"></i>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="pt-8 pb-20">
+                <button type="submit" id="submit-btn" class="w-full py-4 bg-indigo-600 text-white text-lg font-bold rounded-2xl shadow-xl shadow-indigo-200 hover:bg-indigo-700 hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i> Generate Portfolio
+                </button>
+            </footer>
+
+        </form>
+    </div>
+
+    <!-- Result Overlay -->
+    <div id="result-overlay" class="fixed inset-0 z-50 glass-panel flex items-center justify-center hidden">
+        <div class="max-w-md w-full glass-card p-10 rounded-3xl text-center space-y-6 mx-4">
+            <div id="loading-state">
+                <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto animate-pulse">
+                    <i data-lucide="loader" class="w-10 h-10 text-indigo-600 animate-spin"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-800 mt-6">Building Magic...</h3>
+                <p class="text-slate-500">Uploading files and generating your custom URL.</p>
+            </div>
+            <div id="success-state" class="hidden">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle" class="w-10 h-10 text-green-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-800 mt-6">Portfolio Ready!</h3>
+                <div class="p-4 bg-slate-100 rounded-xl font-mono text-sm break-all" id="portfolio-url-text"></div>
+                <div class="flex flex-col gap-3 pt-4">
+                    <a href="#" target="_blank" id="portfolio-link" class="w-full py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition shadow-lg shadow-indigo-200 block text-center">Open Portfolio</a>
+                    <button type="button" onclick="location.reload()" class="text-slate-500 text-sm font-medium hover:underline">Create Another</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEMPLATES -->
+    <template id="category-template">
+        <div class="glass-card p-6 md:p-8 rounded-3xl space-y-6 category-block border-l-4 border-indigo-500 relative group animate-fade-in" data-category-id="{id}">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-bold text-slate-800 category-title">Category Name</h3>
+                <input type="hidden" class="category-name-input">
+                <button type="button" onclick="removeCategory(this)" class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-colors">
+                    <i data-lucide="trash-2" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <div class="activities-container space-y-4"></div>
+            
+            <button type="button" onclick="addActivity(this)" class="w-full py-3 rounded-xl border border-slate-200 bg-white/50 text-slate-600 font-semibold text-sm hover:bg-white hover:border-indigo-200 hover:text-indigo-600 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-4 h-4"></i> Add Activity
+            </button>
+        </div>
+    </template>
+
+    <template id="activity-template">
+        <div class="relative p-4 rounded-2xl bg-white/60 border border-slate-100 activity-block group/act animate-fade-in">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="md:col-span-2">
+                    <input type="text" class="w-full px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm outline-none focus:border-indigo-400 placeholder-slate-400 transition" placeholder="Description (e.g. Built a car)" required>
+                </div>
+                <div class="relative">
+                    <select class="w-full px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm outline-none focus:border-indigo-400 text-slate-600 appearance-none">
+                        <option value="image">Image</option>
+                        <option value="video">Video</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="absolute right-3 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400 pointer-events-none"></i>
+                </div>
+            </div>
+            <div class="mt-3">
+                <input type="file" required class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-50 file:text-indigo-600 hover:file:bg-indigo-100 cursor-pointer"/>
+            </div>
+            <button type="button" onclick="this.closest('.activity-block').remove()" class="absolute -top-2 -right-2 h-6 w-6 bg-white text-slate-400 rounded-full border border-slate-200 flex items-center justify-center shadow-sm opacity-0 group-hover/act:opacity-100 transition-all hover:text-red-500">
+                <i data-lucide="x" class="w-3 h-3"></i>
+            </button>
+        </div>
+    </template>
+
+    <script>
+        lucide.createIcons();
+        const usedCategories = new Set();
+        const STORAGE_KEY = 'portfolio_draft_v2'; // Unique key for form2
+
+        function addCategoryFromSelect(select) {
+            const categoryName = select.value;
+            if (!categoryName) return;
+
+            if (usedCategories.has(categoryName)) {
+                alert("Category already added!");
+                select.value = "";
+                return;
+            }
+
+            const container = document.getElementById('categories-container');
+            const template = document.getElementById('category-template');
+            const clone = template.content.cloneNode(true);
+            const id = Date.now();
+            
+            clone.firstElementChild.dataset.categoryId = id;
+            clone.querySelector('.category-title').textContent = categoryName;
+            clone.querySelector('.category-name-input').value = categoryName;
+            
+            container.appendChild(clone);
+            usedCategories.add(categoryName);
+            
+            const option = select.querySelector(`option[value="${categoryName}"]`);
+            if(option) option.disabled = true;
+            select.value = "";
+            
+            const lastBtn = container.lastElementChild.querySelector('button[onclick^="addActivity"]');
+            addActivity(lastBtn); // Add initial activity
+
+            // Scroll to new
+            setTimeout(() => {
+                container.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+            
+            lucide.createIcons();
+            saveState();
+        }
+
+        function removeCategory(btn) {
+            const block = btn.closest('.category-block');
+            const name = block.querySelector('.category-name-input').value;
+            usedCategories.delete(name);
+            const option = document.querySelector(`#category-selector option[value="${name}"]`);
+            if(option) option.disabled = false;
+            block.remove();
+            saveState();
+        }
+
+        function addActivity(btn) {
+            const container = btn.closest('.category-block').querySelector('.activities-container');
+            const template = document.getElementById('activity-template');
+            const clone = template.content.cloneNode(true);
+            const id = Date.now() + Math.random();
+            clone.firstElementChild.dataset.activityId = id;
+            
+            const fileInput = clone.querySelector('input[type="file"]');
+            fileInput.name = `file_${id}`;
+            
+            container.appendChild(clone);
+            lucide.createIcons();
+            
+            // Listeners for new inputs
+            const newBlock = container.lastElementChild;
+            newBlock.addEventListener('input', saveState);
+            newBlock.addEventListener('change', saveState);
+            saveState();
+        }
+
+        // --- Persistence Logic ---
+
+        function saveState() {
+            const formData = new FormData(document.getElementById('portfolio-form'));
+            const state = {
+                student: {
+                    name: formData.get('name'),
+                    gender: formData.get('gender'),
+                    bio: formData.get('bio'),
+                    template: formData.get('template')
+                },
+                projects: []
+            };
+
+            document.querySelectorAll('.category-block').forEach(catBlock => {
+                const catName = catBlock.querySelector('.category-name-input').value;
+                const items = [];
+                catBlock.querySelectorAll('.activity-block').forEach(actBlock => {
+                    items.push({
+                        desc: actBlock.querySelector('input[type="text"]').value,
+                        type: actBlock.querySelector('select').value
+                    });
+                });
+                state.projects.push({ category: catName, items });
+            });
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        function loadState() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (!saved) return;
+
+            try {
+                const state = JSON.parse(saved);
+                
+                // Restore Student Info
+                if (state.student) {
+                    const form = document.getElementById('portfolio-form');
+                    if(state.student.name) form.querySelector('[name="name"]').value = state.student.name;
+                    if(state.student.bio) form.querySelector('[name="bio"]').value = state.student.bio;
+                    if(state.student.gender) form.querySelector('[name="gender"]').value = state.student.gender;
+                    if(state.student.template) {
+                        const radio = form.querySelector(`input[name="template"][value="${state.student.template}"]`);
+                        if(radio) radio.checked = true;
+                    }
+                }
+
+                // Restore Projects
+                const container = document.getElementById('categories-container');
+                container.innerHTML = ''; // Clear existing
+                usedCategories.clear();
+
+                if (state.projects && state.projects.length > 0) {
+                    state.projects.forEach(proj => {
+                        restoreCategory(proj);
+                    });
+                }
+            } catch (e) {
+                console.error("Failed to load state", e);
+            }
+        }
+
+        function restoreCategory(project) {
+            const container = document.getElementById('categories-container');
+            const template = document.getElementById('category-template');
+            const clone = template.content.cloneNode(true);
+            const id = Date.now() + Math.random(); 
+            
+            clone.firstElementChild.dataset.categoryId = id;
+            clone.querySelector('.category-title').textContent = project.category;
+            clone.querySelector('.category-name-input').value = project.category;
+            
+            container.appendChild(clone);
+            usedCategories.add(project.category);
+            
+            // Disable in dropdown
+            const option = document.querySelector(`#category-selector option[value="${project.category}"]`);
+            if(option) option.disabled = true;
+
+            const actContainer = container.lastElementChild.querySelector('.activities-container');
+            
+            if (project.items && project.items.length > 0) {
+                project.items.forEach(item => {
+                    const tpl = document.getElementById('activity-template');
+                    const actClone = tpl.content.cloneNode(true);
+                    const actId = Date.now() + Math.random();
+                    
+                    actClone.firstElementChild.dataset.activityId = actId;
+                    actClone.querySelector('input[type="text"]').value = item.desc;
+                    actClone.querySelector('select').value = item.type;
+                    
+                    // Mark file input as needing re-selection
+                    const fileInput = actClone.querySelector('input[type="file"]');
+                    fileInput.name = `file_${actId}`;
+                    fileInput.required = true;
+                    // Visual cue for file input
+                    fileInput.parentElement.classList.add('p-2', 'bg-red-50', 'border', 'border-red-200', 'rounded-lg');
+                    const warning = document.createElement('p');
+                    warning.textContent = "Please re-select file";
+                    warning.className = "text-[10px] text-red-500 font-bold uppercase mt-1";
+                    fileInput.parentElement.appendChild(warning);
+                    
+                    actContainer.appendChild(actClone);
+                    
+                    // Add listeners to restored items
+                    const newBlock = actContainer.lastElementChild;
+                    newBlock.addEventListener('input', saveState);
+                    newBlock.addEventListener('change', saveState);
+                });
+            } else {
+                 // If no items, add one default? Or leave empty? 
+                 // Logic says we usually have at least one. Let's add one empty if none exist, 
+                 // but normally restore reflects exactly what was saved.
+            }
+            lucide.createIcons();
+        }
+
+        // --- Hook up listeners ---
+        document.getElementById('portfolio-form').addEventListener('input', saveState);
+        document.getElementById('portfolio-form').addEventListener('change', saveState);
+
+        // --- Initialize ---
+        window.onload = () => {
+            if (localStorage.getItem(STORAGE_KEY)) {
+                loadState();
+            }
+        };
+
+        // --- Submission Logic ---
+        document.getElementById('portfolio-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const btn = document.getElementById('submit-btn');
+            const overlay = document.getElementById('result-overlay');
+            const loading = document.getElementById('loading-state');
+            const success = document.getElementById('success-state');
+
+            // UI Loading State
+            btn.disabled = true;
+            btn.innerHTML = '<i data-lucide="loader" class="w-5 h-5 animate-spin"></i> Processing...';
+            lucide.createIcons();
+
+            overlay.classList.remove('hidden');
+            loading.classList.remove('hidden');
+            success.classList.add('hidden');
+
+            const formData = new FormData(e.target);
+            
+            // Build Structure JSON
+            const structure = {
+                student: {
+                    name: formData.get('name'),
+                    gender: formData.get('gender'),
+                    bio: formData.get('bio'),
+                    template: formData.get('template')
+                },
+                projects: []
+            };
+
+            document.querySelectorAll('.category-block').forEach(catBlock => {
+                const catName = catBlock.querySelector('.category-name-input').value;
+                if (!catName) return;
+
+                const project = {
+                    category: catName,
+                    items: []
+                };
+
+                catBlock.querySelectorAll('.activity-block').forEach(actBlock => {
+                    const desc = actBlock.querySelector('input[type="text"]').value;
+                    const type = actBlock.querySelector('select').value;
+                    const fileInput = actBlock.querySelector('input[type="file"]');
+                    const fileKey = fileInput.name;
+
+                    project.items.push({
+                        description: desc,
+                        type: type,
+                        fileKey: fileKey 
+                    });
+                });
+
+                if (project.items.length > 0) {
+                    structure.projects.push(project);
+                }
+            });
+
+            formData.append('structure', JSON.stringify(structure));
+
+            try {
+                const res = await fetch('/generate-from-form', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    localStorage.removeItem(STORAGE_KEY); // Clear on success
+                    
+                    loading.classList.add('hidden');
+                    success.classList.remove('hidden');
+                    
+                    const link = document.getElementById('portfolio-link');
+                    link.href = data.url;
+                    document.getElementById('portfolio-url-text').textContent = data.url;
+                } else {
+                    throw new Error(data.detail || 'Unknown error');
+                }
+            } catch (err) {
+                alert("Failed: " + err.message);
+                overlay.classList.add('hidden');
+                btn.disabled = false;
+                btn.innerHTML = '<i data-lucide="sparkles" class="w-5 h-5"></i> Generate Portfolio';
+                lucide.createIcons();
+            }
+        });
+    </script>    

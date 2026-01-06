@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: "#6366F1" },
+          fontFamily: { sans: ["Outfit", "ui-sans-serif", "system-ui"] },
+          keyframes: {
+            floaty: { "0%, 100%": { transform: "translateY(0px)" }, "50%": { transform: "translateY(-8px)" } },
+            fadeIn: { "0%": { opacity: "0", transform: "translateY(8px)" }, "100%": { opacity: "1", transform: "translateY(0)" } }
+          },
+          animation: { floaty: "floaty 6s ease-in-out infinite", "fade-in": "fadeIn .35s ease-out" }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .glass-card {
+      background: rgba(255,255,255,.7);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148,163,184,.25);
+      box-shadow: 0 20px 45px rgba(2,6,23,.08);
+    }
+    .bg-gradient-animated {
+      background: radial-gradient(circle at 20% 20%, rgba(99,102,241,.85), transparent 45%),
+                  radial-gradient(circle at 80% 30%, rgba(236,72,153,.65), transparent 45%),
+                  radial-gradient(circle at 50% 90%, rgba(34,197,94,.55), transparent 45%),
+                  linear-gradient(135deg, rgba(30,41,59,1), rgba(15,23,42,1));
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .35rem .7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,.35);
+      background: rgba(255,255,255,.65);
+      font-weight: 600;
+      font-size: .9rem;
+      color: rgb(30,41,59);
+    }
+    .dot {
+      width: .55rem; height: .55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(100,116,139,.55);
+      display: inline-block;
+    }
+    .dot.on { background: rgba(99,102,241,.95); border-color: rgba(99,102,241,.95); }
+    .dot.off { background: rgba(226,232,240,1); }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen selection:bg-indigo-200 selection:text-indigo-900">
+
+  <!-- Decorative background -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -left-40 w-[520px] h-[520px] bg-indigo-200 rounded-full blur-3xl opacity-50 animate-floaty"></div>
+    <div class="absolute top-1/3 -right-48 w-[560px] h-[560px] bg-pink-200 rounded-full blur-3xl opacity-40 animate-floaty" style="animation-delay: -2s;"></div>
+    <div class="absolute -bottom-48 left-1/3 w-[600px] h-[600px] bg-emerald-200 rounded-full blur-3xl opacity-35 animate-floaty" style="animation-delay: -4s;"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/70 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white grid place-items-center shadow-lg">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <h1 class="font-extrabold tracking-tight text-slate-900">Student Portfolio</h1>
+          <p id="header-subtitle" class="text-sm text-slate-500">Class outcomes and progress summary</p>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex gap-8 font-medium text-slate-600">
+        <a href="#about" class="hover:text-brand transition-colors">About</a>
+        <span id="nav-project-links" class="contents"></span>
+        <a href="#report" class="hover:text-brand transition-colors">Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+    <!-- Hero / About -->
+    <section id="about" class="relative rounded-3xl overflow-hidden shadow-2xl">
+      <div class="absolute inset-0 bg-gradient-animated opacity-90"></div>
+
+      <div class="relative z-10 p-10 md:p-16 flex flex-col md:flex-row items-center gap-10 text-white">
+        <div class="flex-1 space-y-6 text-center md:text-left">
+          <div class="inline-block px-4 py-1.5 rounded-full border border-white/30 text-sm font-semibold tracking-wider uppercase">
+            Student Portfolio
+          </div>
+
+          <h2 class="text-4xl md:text-6xl font-extrabold leading-tight" id="student-name">
+            Student Name
+          </h2>
+
+          <p class="text-white/85 text-lg md:text-xl max-w-2xl" id="student-bio">
+            A quick summary of what the student built and learned.
+          </p>
+
+          <div class="flex flex-wrap justify-center md:justify-start gap-2" id="student-chips"></div>
+        </div>
+
+        <div class="w-full md:w-[380px]">
+          <div class="glass-card rounded-3xl p-6 md:p-8 text-slate-800">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-extrabold">Quick Overview</h3>
+              <div class="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                <i data-lucide="info" class="w-5 h-5"></i>
+              </div>
+            </div>
+
+            <div class="mt-5 space-y-3 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">Study group</span>
+                <span id="study-group" class="font-semibold text-slate-800">—</span>
+              </div>
+
+              <div class="pt-2">
+                <div class="text-slate-500 mb-2">Topic interest</div>
+                <div id="topic-affinity" class="space-y-2"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects (auto-generated) -->
+    <section id="projects">
+      <div class="flex items-center gap-4 mb-10">
+        <div class="p-3 bg-indigo-100 text-indigo-600 rounded-2xl">
+          <i data-lucide="layers" class="w-8 h-8"></i>
+        </div>
+        <div>
+          <h2 class="text-3xl font-bold text-slate-800">Projects & Activities</h2>
+          <p class="text-slate-500">Photos and videos from the student’s work during class.</p>
+        </div>
+      </div>
+
+      <div id="projects-root" class="space-y-20"></div>
+    </section>
+
+    <!-- Report -->
+    <section id="report">
+      <div class="flex items-center gap-4 mb-10">
+        <div class="p-3 bg-emerald-100 text-emerald-700 rounded-2xl">
+          <i data-lucide="award" class="w-8 h-8"></i>
+        </div>
+        <div>
+          <h2 class="text-3xl font-bold text-slate-800">Progress Report</h2>
+          <p class="text-slate-500">A short, parent-friendly summary.</p>
+        </div>
+      </div>
+
+      <div id="report-root" class="glass-card rounded-3xl p-8"></div>
+    </section>
+
+    <footer class="py-10 text-center text-slate-500">
+      <p>Generated portfolio • Single-page format</p>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+    <button id="closeLightbox" class="absolute top-5 right-5 text-white/80 hover:text-white">
+      <i data-lucide="x" class="w-7 h-7"></i>
+    </button>
+    <button id="prevMedia" class="absolute left-5 text-white/80 hover:text-white">
+      <i data-lucide="chevron-left" class="w-9 h-9"></i>
+    </button>
+    <button id="nextMedia" class="absolute right-5 text-white/80 hover:text-white">
+      <i data-lucide="chevron-right" class="w-9 h-9"></i>
+    </button>
+
+    <div class="max-w-5xl w-full">
+      <div id="lightboxMedia" class="w-full flex justify-center"></div>
+      <div class="mt-4 text-center text-white/90 font-semibold" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * FORM OUTPUT (raw) -> we sanitize before rendering
+     * You can keep storing everything here. The renderer will hide what you don't want.
+     */
+    const PORTFOLIO_DATA = {
+      meta: {
+        trainerName: "Muhhamad chen xuan",  // NOT SHOWN
+        formId: "kido43317"
+      },
+      student: {
+        name: "Student Name",
+        age: null,
+        bio: "This page showcases the student’s hands-on outcomes during class—projects, code, and demos.",
+        studyGroup: "Discoverer",
+        topicAffinity: { art: 3, science: 5, math: 4 },
+        interests: ["Build Robot", "Web", "Create Game"],
+        priorExperience: ["Scratch"],        // NOT SHOWN
+        preferredLanguage: "Mandarin",       // NOT SHOWN
+        traits: ["Responsive", "Shy"]        // "Shy" will be filtered out
+      },
+      artifacts: {
+        publishedWebpageUrl: "",             // NOT SHOWN
+        activityFolderUrl: ""                // NOT SHOWN
+      },
+      activityFeedback: {
+        enjoyment: "Strong Yes",             // shown as "Yes"
+        difficulty: "Medium"                 // Easy/Medium only; Hard -> Medium
+      },
+      enrollmentIntent: {
+        interested: true,                    // NOT SHOWN
+        duration: "",
+        blockerReason: ""
+      },
+      assessment: {
+        behaviors: [
+          { name: "Energy", rating: "Okay" },
+          { name: "Typing", rating: "Good" },
+          { name: "Communication", rating: "Good" },
+          { name: "Focus", rating: "Good" }
+        ]
+      },
+      projects: [
+        {
+          category: "Electronics & Robotics",
+          slug: "electronics",
+          summary: "Arduino circuits, coding, and hardware logic.",
+          icon: "zap",
+          items: [
+            {
+              title: "Electronics & Robotics",
+              subtitle: "I wrote my code in Blockly structure for this project.",
+              type: "image",
+              asset: "kaifeng pic2.png",
+              date: "2026-01-02",
+              tags: ["Blockly", "Logic"]
+            },
+            {
+              title: "Electronics & Robotics",
+              subtitle: "I used C++ code on my Arduino board.",
+              type: "image",
+              asset: "kaifeng pic1.png",
+              date: "2026-01-03",
+              tags: ["C++", "Arduino"]
+            },
+            {
+              title: "Electronics & Robotics",
+              subtitle: "My board is in action.",
+              type: "video",
+              asset: "WhatsApp Video 2026-01-04 at 11.08.18.mp4",
+              date: "2026-01-04",
+              tags: ["Demo"]
+            }
+          ]
+        },
+        {
+          category: "Game Development",
+          slug: "game-dev",
+          summary: "Building interactive worlds and scripting behavior.",
+          icon: "gamepad-2",
+          items: [
+            {
+              title: "Game Development",
+              subtitle: "I created an obstacle level in Roblox Studio.",
+              type: "image",
+              asset: "Screenshot (2).png",
+              date: "2026-01-04",
+              tags: ["Roblox", "Level Design"]
+            },
+            {
+              title: "Game Development",
+              subtitle: "My script reacts when the player touches an object.",
+              type: "image",
+              asset: "Screenshot (1).png",
+              date: "2026-01-04",
+              tags: ["Lua", "Scripting"]
+            }
+          ]
+        }
+      ]
+    };
+
+    // --------- Sanitization rules (your requirements) ----------
+    const HIDDEN_KEYS = {
+      showTrainerName: false,
+      showPreferredLanguage: false,
+      showPriorExperience: false,
+      showPublishedWebpage: false,
+      showActivityFolder: false,
+      showEnrollmentIntent: false
+    };
+
+    // Negative-loaded words to hide (expand anytime)
+    const NEGATIVE_TRAITS = new Set([
+      "shy", "lazy", "weak", "disruptive", "angry", "rude", "bad", "noisy", "distracted"
+    ]);
+
+    function normalizeTrait(trait) {
+      const t = String(trait || "").trim();
+      if (!t) return null;
+      const lower = t.toLowerCase();
+      if (NEGATIVE_TRAITS.has(lower)) return null;
+      return t;
+    }
+
+    function normalizeRating(value) {
+      const v = String(value || "").trim().toLowerCase();
+      // Your mapping:
+      // Okay -> Good
+      // Good -> Excellent
+      if (v === "okay" || v === "ok") return "Good";
+      if (v === "good") return "Excellent";
+      if (v === "excellent") return "Excellent";
+      // fallback: leave as-is but title case it
+      return v ? v.charAt(0).toUpperCase() + v.slice(1) : "—";
+    }
+
+    function normalizeEnjoyment(value) {
+      const v = String(value || "").toLowerCase();
+      // minimum shown is "Yes" (so Strong Yes -> Yes, etc.)
+      if (v.includes("yes")) return "Yes";
+      // if it's anything else, you can decide to hide or show "Yes" as minimum
+      // I'll be strict: if not yes -> don't show.
+      return null;
+    }
+
+    function normalizeDifficulty(value) {
+      const v = String(value || "").toLowerCase();
+      if (v.includes("easy")) return "Easy";
+      if (v.includes("medium")) return "Medium";
+      if (v.includes("hard")) return "Medium"; // forced downgrade
+      return null;
+    }
+
+    function sanitizeData(raw) {
+      const data = JSON.parse(JSON.stringify(raw || {}));
+
+      // traits filtering
+      const traits = (data.student?.traits || []).map(normalizeTrait).filter(Boolean);
+      data.student.traits = traits;
+
+      // behavior rating normalization
+      const behaviors = (data.assessment?.behaviors || []).map(b => ({
+        name: b.name,
+        rating: normalizeRating(b.rating)
+      }));
+      if (!data.assessment) data.assessment = {};
+      data.assessment.behaviors = behaviors;
+
+      // feedback normalization
+      const enjoy = normalizeEnjoyment(data.activityFeedback?.enjoyment);
+      const diff = normalizeDifficulty(data.activityFeedback?.difficulty);
+      data.activityFeedback = {
+        enjoyment: enjoy,     // can be null (hidden)
+        difficulty: diff      // can be null (hidden)
+      };
+
+      return data;
+    }
+
+    // --------- Rendering helpers ----------
+    function el(tag, className, html) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (html !== undefined) node.innerHTML = html;
+      return node;
+    }
+
+    function safeText(v, fallback="—") {
+      return (v === null || v === undefined || String(v).trim() === "") ? fallback : String(v);
+    }
+
+    function dots(n, max=5) {
+      const wrap = el("div", "flex items-center gap-1");
+      for (let i=1;i<=max;i++){
+        const d = el("span", "dot " + (i<=n ? "on" : "off"));
+        wrap.appendChild(d);
+      }
+      return wrap;
+    }
+
+    function badge(value) {
+      const v = String(value || "").toLowerCase();
+      let cls = "bg-slate-100 text-slate-700";
+      if (v.includes("excellent")) cls = "bg-emerald-100 text-emerald-800";
+      else if (v.includes("good")) cls = "bg-indigo-100 text-indigo-800";
+      return `<span class="px-3 py-1 rounded-full text-xs font-bold ${cls}">${safeText(value)}</span>`;
+    }
+
+    function slugToId(slug) {
+      return String(slug || "").replace(/[^a-z0-9\-]/gi, "-").toLowerCase();
+    }
+
+    // --------- Render: hero ----------
+    function renderHero(data) {
+      const name = data.student?.name ? data.student.name : "Student";
+      const age = data.student?.age ? ` • Age ${data.student.age}` : "";
+      document.getElementById("student-name").textContent = `${name}${age}`;
+      document.getElementById("student-bio").textContent = safeText(data.student?.bio, "—");
+
+      document.getElementById("study-group").textContent = safeText(data.student?.studyGroup);
+
+      // Interests chips (show)
+      const chips = document.getElementById("student-chips");
+      chips.innerHTML = "";
+
+      // Study group at top as a chip (you wanted this visible)
+      if (data.student?.studyGroup) {
+        chips.appendChild(el("span","chip",`<i data-lucide="compass" class="w-4 h-4"></i>${data.student.studyGroup}`));
+      }
+
+      // Interests (show)
+      (data.student?.interests || []).forEach(it => {
+        // make wording nicer
+        const label = it
+          .replace(/build robot/i, "Build Robots")
+          .replace(/web/i, "Websites")
+          .replace(/create game/i, "Create Games");
+        chips.appendChild(el("span","chip",`<i data-lucide="sparkle" class="w-4 h-4"></i>${label}`));
+      });
+
+      // Traits (filtered: only positive)
+      (data.student?.traits || []).forEach(tr => {
+        chips.appendChild(el("span","chip",`<i data-lucide="thumbs-up" class="w-4 h-4"></i>${tr}`));
+      });
+
+      // Topic affinity
+      const aff = document.getElementById("topic-affinity");
+      aff.innerHTML = "";
+      const ta = data.student?.topicAffinity || {};
+      [["Art", ta.art],["Science", ta.science],["Math", ta.math]].forEach(([label,val])=>{
+        const row = el("div","flex items-center justify-between gap-4");
+        row.appendChild(el("div","text-slate-600 font-semibold", label));
+        row.appendChild(dots(Number(val||0),5));
+        aff.appendChild(row);
+      });
+    }
+
+    // --------- Render: projects ----------
+    function renderNavProjects(data) {
+      const navRoot = document.getElementById("nav-project-links");
+      navRoot.innerHTML = "";
+      (data.projects || []).forEach(p => {
+        const id = slugToId(p.slug || p.category || "project");
+        const a = el("a","hover:text-brand transition-colors", p.category || "Project");
+        a.href = `#${id}`;
+        navRoot.appendChild(a);
+      });
+    }
+
+    function renderProjects(data) {
+      const root = document.getElementById("projects-root");
+      root.innerHTML = "";
+
+      (data.projects || []).forEach(project => {
+        const id = slugToId(project.slug || project.category || "project");
+        const section = el("section","");
+        section.id = id;
+
+        const header = el("div","flex items-center gap-4 mb-10");
+        header.appendChild(el("div","p-3 bg-blue-100 text-blue-600 rounded-2xl",
+          `<i data-lucide="${project.icon || "folder"}" class="w-8 h-8"></i>`
+        ));
+        const textBox = el("div","");
+        textBox.appendChild(el("h3","text-3xl font-bold text-slate-800", safeText(project.category,"Project")));
+        textBox.appendChild(el("p","text-slate-500", safeText(project.summary,"")));
+        header.appendChild(textBox);
+
+        const grid = el("div","grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8");
+
+        (project.items || []).forEach(item => {
+          const card = el("article","glass-card rounded-2xl overflow-hidden group cursor-pointer gallery-item animate-fade-in");
+          card.dataset.label = item.subtitle || item.title || "Activity";
+
+          const mediaWrap = el("div","relative h-64 overflow-hidden bg-slate-200");
+          if (item.type === "video") {
+            const v = document.createElement("video");
+            v.src = item.asset;
+            v.controls = false;
+            v.muted = true;
+            v.playsInline = true;
+            v.className = "w-full h-full object-cover group-hover:scale-105 transition duration-500";
+            mediaWrap.appendChild(v);
+            mediaWrap.appendChild(el("div","absolute inset-0 grid place-items-center",
+              `<div class="px-3 py-2 rounded-2xl bg-black/50 text-white font-bold flex items-center gap-2">
+                <i data-lucide="play" class="w-4 h-4"></i> Video
+              </div>`
+            ));
+          } else {
+            const img = document.createElement("img");
+            img.src = item.asset;
+            img.alt = item.subtitle || item.title || "Activity image";
+            img.className = "w-full h-full object-cover group-hover:scale-105 transition duration-500";
+            img.loading = "lazy";
+            img.onerror = function(){ this.src = "https://placehold.co/600x400/e2e8f0/64748b?text=Missing+asset"; };
+            mediaWrap.appendChild(img);
+          }
+
+          const body = el("div","p-6 space-y-3");
+          body.appendChild(el("div","text-sm font-bold text-indigo-600 item-label",
+            safeText(item.title, safeText(project.category,"Activity"))
+          ));
+          body.appendChild(el("h4","text-lg font-extrabold text-slate-900 leading-snug",
+            safeText(item.subtitle,"")
+          ));
+
+          const meta = el("div","flex flex-wrap items-center gap-2 pt-1");
+          if (item.date) meta.appendChild(el("span","px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700",
+            `<i data-lucide="calendar" class="w-3.5 h-3.5 inline-block mr-1"></i>${item.date}`
+          ));
+          (item.tags || []).slice(0,3).forEach(t => {
+            meta.appendChild(el("span","px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700", `#${t}`));
+          });
+
+          body.appendChild(meta);
+          card.appendChild(mediaWrap);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+
+        section.appendChild(header);
+        section.appendChild(grid);
+        root.appendChild(section);
+      });
+    }
+
+    // --------- Render: report (sanitized & selected fields only) ----------
+    function renderReport(data) {
+      const r = document.getElementById("report-root");
+      r.innerHTML = "";
+
+      const student = data.student || {};
+      const behaviors = data.assessment?.behaviors || [];
+      const fb = data.activityFeedback || {};
+
+      const top = el("div","flex flex-col lg:flex-row gap-6 lg:items-start lg:justify-between");
+      const left = el("div","space-y-3");
+      left.appendChild(el("div","text-sm font-extrabold text-emerald-700",
+        `<i data-lucide="badge-check" class="w-4 h-4 inline-block mr-1"></i>Summary`
+      ));
+      left.appendChild(el("h3","text-2xl font-extrabold text-slate-900",
+        `${safeText(student.name,"Student")} — Progress`
+      ));
+
+      // Positive-only line
+      const traits = (student.traits || []).join(", ");
+      const interests = (student.interests || []).map(it =>
+        it.replace(/build robot/i, "Build Robots")
+          .replace(/web/i, "Websites")
+          .replace(/create game/i, "Create Games")
+      );
+
+      left.appendChild(el("p","text-slate-600 leading-relaxed max-w-2xl",
+        `Interests: ${interests.length ? interests.join(", ") : "—"}.`
+        + (traits ? ` Noted strengths: ${traits}.` : "")
+      ));
+
+      const right = el("div","grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-[420px]");
+
+      // Enjoyment (only if yes exists)
+      if (fb.enjoyment) {
+        right.appendChild(el("div","rounded-2xl border border-slate-200 p-4 bg-white/60",
+          `<div class="text-xs font-bold text-slate-500 mb-2">Enjoyment</div>
+           <div class="text-lg font-extrabold text-slate-900">${fb.enjoyment}</div>`
+        ));
+      }
+
+      // Difficulty (Easy/Medium only)
+      if (fb.difficulty) {
+        right.appendChild(el("div","rounded-2xl border border-slate-200 p-4 bg-white/60",
+          `<div class="text-xs font-bold text-slate-500 mb-2">Difficulty</div>
+           <div class="text-lg font-extrabold text-slate-900">${fb.difficulty}</div>`
+        ));
+      }
+
+      // If both hidden, keep layout clean with a single neutral card
+      if (!fb.enjoyment && !fb.difficulty) {
+        right.appendChild(el("div","rounded-2xl border border-slate-200 p-4 bg-white/60 sm:col-span-2",
+          `<div class="text-xs font-bold text-slate-500 mb-2">Class experience</div>
+           <div class="text-lg font-extrabold text-slate-900">Positive participation</div>`
+        ));
+      }
+
+      top.appendChild(left);
+      top.appendChild(right);
+      r.appendChild(top);
+
+      r.appendChild(el("hr","my-7 border-slate-200"));
+
+      // Behaviors (normalized: Okay->Good, Good->Excellent)
+      const beh = el("div","rounded-3xl border border-slate-200 bg-white/60 p-6");
+      beh.appendChild(el("div","font-extrabold text-slate-900 mb-4 flex items-center gap-2",
+        `<i data-lucide="activity" class="w-5 h-5 text-emerald-700"></i> Learning habits`
+      ));
+
+      if (!behaviors.length) {
+        beh.appendChild(el("div","text-slate-600","No ratings submitted."));
+      } else {
+        behaviors.forEach(b => {
+          beh.appendChild(el("div","flex items-center justify-between py-2 border-b last:border-b-0 border-slate-200/70",
+            `<div class="font-semibold text-slate-700">${safeText(b.name)}</div>
+             <div>${badge(b.rating)}</div>`
+          ));
+        });
+      }
+
+      r.appendChild(beh);
+
+      // Gentle “next steps” (always positive, no sensitive fields)
+      r.appendChild(el("div","mt-7 rounded-3xl border border-slate-200 bg-indigo-50/50 p-6",
+        `<div class="font-extrabold text-slate-900 mb-2 flex items-center gap-2">
+           <i data-lucide="route" class="w-5 h-5 text-indigo-600"></i> Recommended next steps
+         </div>
+         <ul class="list-disc pl-6 text-slate-700 space-y-1">
+           <li>Keep building small projects and adding one new feature each time.</li>
+           <li>Practice explaining the project in 2–3 sentences (great for confidence and clarity).</li>
+           <li>Try one new tool next (sensor, timer, scoring, or animation).</li>
+         </ul>`
+      ));
+    }
+
+    // --------- Lightbox ----------
+    function initGalleryLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      const mediaContainer = document.getElementById('lightboxMedia');
+      const caption = document.getElementById('lightboxCaption');
+      const closeBtn = document.getElementById('closeLightbox');
+      const prevBtn = document.getElementById('prevMedia');
+      const nextBtn = document.getElementById('nextMedia');
+
+      const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+      const validGalleryItems = galleryItems.filter(item => item.querySelector('img, video'));
+      let currentIndex = 0;
+
+      function openLightbox(index) {
+        const item = validGalleryItems[index];
+        const img = item.querySelector('img');
+        const video = item.querySelector('video');
+        const label = item.querySelector('.item-label')?.textContent || item.dataset.label || "Activity";
+
+        mediaContainer.innerHTML = '';
+        caption.textContent = label;
+
+        if (img) {
+          const newImg = document.createElement('img');
+          newImg.src = img.src;
+          newImg.alt = img.alt;
+          newImg.className = "max-h-[80vh] max-w-full rounded-lg shadow-2xl object-contain animate-fade-in";
+          mediaContainer.appendChild(newImg);
+        } else if (video) {
+          const newVideo = document.createElement('video');
+          newVideo.src = video.src;
+          newVideo.controls = true;
+          newVideo.autoplay = true;
+          newVideo.className = "max-h-[80vh] max-w-full rounded-lg shadow-2xl object-contain animate-fade-in";
+          mediaContainer.appendChild(newVideo);
+        }
+
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        mediaContainer.innerHTML = '';
+      }
+
+      function showPrev() {
+        if (!validGalleryItems.length) return;
+        currentIndex = (currentIndex - 1 + validGalleryItems.length) % validGalleryItems.length;
+        openLightbox(currentIndex);
+      }
+
+      function showNext() {
+        if (!validGalleryItems.length) return;
+        currentIndex = (currentIndex + 1) % validGalleryItems.length;
+        openLightbox(currentIndex);
+      }
+
+      validGalleryItems.forEach((item, index) => {
+        item.addEventListener('click', () => {
+          currentIndex = index;
+          openLightbox(index);
+        });
+      });
+
+      closeBtn.onclick = closeLightbox;
+      prevBtn.onclick = showPrev;
+      nextBtn.onclick = showNext;
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showPrev();
+        if (e.key === 'ArrowRight') showNext();
+      });
+    }
+
+    // --------- Boot ----------
+    function boot() {
+      const data = sanitizeData(PORTFOLIO_DATA);
+
+      renderHero(data);
+      renderNavProjects(data);
+      renderProjects(data);
+      renderReport(data);
+
+      lucide.createIcons();
+      initGalleryLightbox();
+    }
+
+    boot();
+  </script>
+</body>
+</html>

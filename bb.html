@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaifeng | Student Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#a78bfa',
+                            DEFAULT: '#7c3aed',
+                            dark: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c4b5fd;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7c3aed;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.15);
+            border-color: rgba(124, 58, 237, 0.3);
+        }
+
+        /* Background Animation */
+        .bg-gradient-animated {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Lightbox Transitions */
+        .lightbox-enter {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        .lightbox-enter-active {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 300ms, transform 300ms;
+        }
+        .lightbox-exit {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .lightbox-exit-active {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 300ms, transform 300ms;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen selection:bg-brand-light selection:text-white">
+
+    <!-- Decorative Background Shapes -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-yellow-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-[500px] h-[500px] bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Navigation / Header -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-brand text-white rounded-xl flex items-center justify-center font-bold text-xl shadow-lg">K</div>
+                <h1 class="text-2xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-brand to-purple-600">
+                    Kaifeng
+                </h1>
+            </div>
+            <nav class="hidden md:flex gap-8 font-medium text-slate-600">
+                <a href="#about" class="hover:text-brand transition-colors">About</a>
+                <a href="#electronics" class="hover:text-brand transition-colors">Electronics</a>
+                <a href="#game-dev" class="hover:text-brand transition-colors">Game Dev</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+        
+        <!-- Hero Section -->
+        <section id="about" class="relative rounded-3xl overflow-hidden shadow-2xl">
+            <div class="absolute inset-0 bg-gradient-animated opacity-90"></div>
+            <div class="relative z-10 p-10 md:p-20 flex flex-col md:flex-row items-center gap-12 text-white">
+                <div class="flex-1 space-y-6 text-center md:text-left">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-sm font-semibold tracking-wider uppercase">
+                        Student Portfolio
+                    </div>
+                    <h2 class="text-5xl md:text-7xl font-extrabold leading-tight">
+                        Building the <br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-pink-200">Future</span>
+                    </h2>
+                    <p class="text-lg md:text-xl text-white/90 max-w-2xl leading-relaxed">
+                        Hi, I'm Kaifeng (12 y/o). I have a passion for game development and electronics. 
+                        At Kidocode, I'm learning to bring my creative ideas to life through code!
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-4">
+                        <div class="flex items-center gap-2 px-4 py-2 bg-black/20 rounded-lg backdrop-blur-sm">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                            <span>Robotics</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 bg-black/20 rounded-lg backdrop-blur-sm">
+                            <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                            <span>Game Dev</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Optional: Add a profile picture circle here if available, using a placeholder for now -->
+                <div class="w-48 h-48 md:w-64 md:h-64 rounded-full bg-white/10 backdrop-blur-md border-4 border-white/30 flex items-center justify-center shadow-2xl relative group overflow-hidden">
+                    <span class="text-6xl">🚀</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Electronics Section -->
+        <section id="electronics">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="p-3 bg-blue-100 text-blue-600 rounded-2xl">
+                    <i data-lucide="zap" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-800">Electronics & Robotics</h2>
+                    <p class="text-slate-500">Arduino circuits, C programming, and hardware logic.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <article class="glass-card rounded-2xl overflow-hidden group cursor-pointer gallery-item">
+                    <div class="relative h-64 overflow-hidden">
+                        <div class="absolute inset-0 bg-slate-200 animate-pulse" id="loader-1"></div>
+                        <img src="kaifeng pic2.png" alt="Starting Electronic Project" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" onload="document.getElementById('loader-1').style.display='none'" onerror="this.src='https://placehold.co/600x400/e2e8f0/64748b?text=Project+Setup'; document.getElementById('loader-1').style.display='none'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 right-4 bg-white/90 p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <i data-lucide="maximize-2" class="w-5 h-5 text-brand"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-brand uppercase tracking-wider mb-2">Hardware</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 item-label">How I Started My Electronic Project</h3>
+                        <p class="text-slate-500 text-sm">Setting up the breadboard and components for the first time.</p>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="glass-card rounded-2xl overflow-hidden group cursor-pointer gallery-item">
+                    <div class="relative h-64 overflow-hidden">
+                         <div class="absolute inset-0 bg-slate-200 animate-pulse" id="loader-2"></div>
+                        <img src="kaifeng pic1.png" alt="Arduino C Code" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" onload="document.getElementById('loader-2').style.display='none'" onerror="this.src='https://placehold.co/600x400/e2e8f0/64748b?text=C+Code+Snippet'; document.getElementById('loader-2').style.display='none'">
+                         <div class="absolute bottom-4 right-4 bg-white/90 p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <i data-lucide="maximize-2" class="w-5 h-5 text-brand"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-brand uppercase tracking-wider mb-2">Coding</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 item-label">My C Code for Arduino</h3>
+                        <p class="text-slate-500 text-sm">Writing the logic to control sensors and lights.</p>
+                    </div>
+                </article>
+
+                <!-- Card 3 (Video) -->
+                <article class="glass-card rounded-2xl overflow-hidden group cursor-pointer gallery-item">
+                    <div class="relative h-64 bg-slate-900 flex items-center justify-center overflow-hidden">
+                        <video class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                            <source src="WhatsApp Video 2026-01-04 at 11.08.18.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/40 shadow-xl group-hover:scale-110 transition-transform">
+                                <i data-lucide="play" class="w-8 h-8 text-white fill-current ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-brand uppercase tracking-wider mb-2">Demo</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 item-label">Project in Action!</h3>
+                        <p class="text-slate-500 text-sm">See the final result of the circuit working perfectly.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Game Development Section -->
+        <section id="game-dev">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="p-3 bg-purple-100 text-purple-600 rounded-2xl">
+                    <i data-lucide="gamepad" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-800">Game Development</h2>
+                    <p class="text-slate-500">Roblox Studio, Lua scripting, and 3D world building.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Card 4 -->
+                <article class="glass-card rounded-2xl overflow-hidden group cursor-pointer gallery-item">
+                    <div class="relative h-72 overflow-hidden">
+                        <div class="absolute inset-0 bg-slate-200 animate-pulse" id="loader-3"></div>
+                        <img src="Screenshot (2).png" alt="Roblox Game Design" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" onload="document.getElementById('loader-3').style.display='none'" onerror="this.src='https://placehold.co/800x600/e2e8f0/64748b?text=Roblox+Design'; document.getElementById('loader-3').style.display='none'">
+                         <div class="absolute bottom-4 right-4 bg-white/90 p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <i data-lucide="maximize-2" class="w-5 h-5 text-purple-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-purple-600 uppercase tracking-wider mb-2">Design</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 item-label">My Roblox Game Design Steps</h3>
+                        <p class="text-slate-500 text-sm">Building the environment and setting up the map.</p>
+                    </div>
+                </article>
+
+                <!-- Card 5 -->
+                <article class="glass-card rounded-2xl overflow-hidden group cursor-pointer gallery-item">
+                    <div class="relative h-72 overflow-hidden">
+                        <div class="absolute inset-0 bg-slate-200 animate-pulse" id="loader-4"></div>
+                        <img src="Screenshot (1).png" alt="Roblox Lua Code" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" onload="document.getElementById('loader-4').style.display='none'" onerror="this.src='https://placehold.co/800x600/e2e8f0/64748b?text=Lua+Code+Screen'; document.getElementById('loader-4').style.display='none'">
+                         <div class="absolute bottom-4 right-4 bg-white/90 p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <i data-lucide="maximize-2" class="w-5 h-5 text-purple-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-purple-600 uppercase tracking-wider mb-2">Scripting</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 item-label">My Lua Code in Roblox Studio</h3>
+                        <p class="text-slate-500 text-sm">Coding the game mechanics and player interactions.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="glass-panel border-t border-white/20 mt-20">
+        <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
+            <p>&copy; 2026 Kaifeng. All rights reserved.</p>
+            <p class="mt-2 md:mt-0">Powered by Kidocode</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm hidden items-center justify-center p-4">
+        <!-- Close Button -->
+        <button id="lightbox-close" class="absolute top-6 right-6 text-white/70 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-full z-50">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+
+        <!-- Navigation Buttons -->
+        <button id="lightbox-prev" class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 text-white/70 hover:text-white transition-colors p-3 hover:bg-white/10 rounded-full z-50">
+            <i data-lucide="chevron-left" class="w-8 h-8"></i>
+        </button>
+        <button id="lightbox-next" class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 text-white/70 hover:text-white transition-colors p-3 hover:bg-white/10 rounded-full z-50">
+            <i data-lucide="chevron-right" class="w-8 h-8"></i>
+        </button>
+
+        <!-- Content Container -->
+        <div class="relative w-full max-w-5xl flex flex-col items-center" id="lightbox-wrapper">
+            <div id="lightbox-media-container" class="relative max-h-[80vh] w-full flex justify-center items-center">
+                <!-- Media injected via JS -->
+            </div>
+            <div id="lightbox-caption" class="mt-6 text-white text-xl font-medium text-center bg-black/50 px-6 py-2 rounded-full backdrop-blur-md">
+                <!-- Caption injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const mediaContainer = document.getElementById('lightbox-media-container');
+        const caption = document.getElementById('lightbox-caption');
+        const galleryItems = Array.from(document.querySelectorAll('.gallery-item')); // Only select items with actual media
+        let currentIndex = 0;
+
+        // Filter out items that don't have images/videos (like the "More coming soon" card)
+        const validGalleryItems = galleryItems.filter(item => item.querySelector('img, video'));
+
+        validGalleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                currentIndex = index;
+                openLightbox(index);
+            });
+        });
+
+        function openLightbox(index) {
+            const item = validGalleryItems[index];
+            const img = item.querySelector('img');
+            const video = item.querySelector('video');
+            const label = item.querySelector('.item-label').textContent;
+
+            mediaContainer.innerHTML = '';
+            caption.textContent = label;
+
+            if (img) {
+                const newImg = document.createElement('img');
+                newImg.src = img.src;
+                newImg.alt = img.alt;
+                newImg.className = "max-h-[80vh] max-w-full rounded-lg shadow-2xl object-contain animate-fade-in";
+                mediaContainer.appendChild(newImg);
+            } else if (video) {
+                const newVideo = document.createElement('video');
+                newVideo.controls = true;
+                newVideo.autoplay = true;
+                newVideo.className = "max-h-[80vh] max-w-full rounded-lg shadow-2xl";
+                const source = video.querySelector('source');
+                if(source) {
+                    const newSource = document.createElement('source');
+                    newSource.src = source.src;
+                    newSource.type = source.type;
+                    newVideo.appendChild(newSource);
+                }
+                mediaContainer.appendChild(newVideo);
+            }
+
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+            const vid = mediaContainer.querySelector('video');
+            if(vid) vid.pause();
+        }
+
+        function showNext() {
+            currentIndex = (currentIndex + 1) % validGalleryItems.length;
+            openLightbox(currentIndex);
+        }
+
+        function showPrev() {
+            currentIndex = (currentIndex - 1 + validGalleryItems.length) % validGalleryItems.length;
+            openLightbox(currentIndex);
+        }
+
+        // Event Listeners
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-next').addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
+        document.getElementById('lightbox-prev').addEventListener('click', (e) => { e.stopPropagation(); showPrev(); });
+        
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.id === 'lightbox-wrapper') {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') showNext();
+            if (e.key === 'ArrowLeft') showPrev();
+        });
+    </script>
+</body>
+</html>
